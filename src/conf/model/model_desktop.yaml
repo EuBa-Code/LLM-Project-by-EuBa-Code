@@ -1,0 +1,38 @@
+# Configurazione per PC Fisso (RTX 4070 Super 12GB)
+model_name: "gpt_desktop"
+
+# Architettura
+vocab_size: 50257
+embed_dim: 768        # Dimensione GPT-2 Small
+max_length: 512       # Più contesto rispetto al laptop
+num_heads: 12         # Ogni testa gestirà 768/12 = 64 dimensioni
+num_layers: 12        # Più blocchi = più capacità di apprendimento
+
+# Regolarizzazione
+ffn_dropout_rate: 0.1
+mha_dropout_rate: 0.1
+emb_dropout_rate: 0.1
+
+# Training
+learning_rate: 5e-4
+min_lr: 5e-5
+weight_decay: 0.1
+warmup_steps: 2000
+num_epochs: 10
+qkv_bias: false
+
+# Ottimizzazione Hardware
+micro_batch_size: 16  # Sfruttiamo la VRAM della 4070
+grad_accumulation: 4  # Batch totale = 16 * 4 = 64
+eval_freq: 500
+eval_iter: 100
+
+# Inferenza
+prompt: "In a world of artificial intelligence,"
+temperature: 1.0
+top_k: 50
+top_p: 0.9
+
+# Checkpointing
+checkpoint_name: "desktop_best"
+checkpoint_path: "checkpoints_desktop"

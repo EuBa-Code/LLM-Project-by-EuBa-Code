@@ -1,7 +1,7 @@
 import torch.nn as nn
-from model.blocks.mha import MultiHeadAttention
-from model.blocks.feed_forward import FeedForward
-from model.blocks.layer_norm import LayerNorm
+from .mha import MultiHeadAttention
+from .feed_forward import FeedForward
+from .layer_norm import LayerNorm
 
 
 class TransformerBlock(nn.Module):
